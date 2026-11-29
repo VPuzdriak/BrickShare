@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 
 using BrickShare.Auth;
 using BrickShare.Customers.Api.Features.Customers;
+using BrickShare.Customers.Api.Features.Staff;
 using BrickShare.Customers.Api.Infrastructure.Persistence;
 using BrickShare.Customers.Api.Infrastructure.Staff;
 
@@ -43,6 +44,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapCustomerEndpoints();
+app.MapStaffEndpoints();
 
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false })
     .AllowAnonymous();

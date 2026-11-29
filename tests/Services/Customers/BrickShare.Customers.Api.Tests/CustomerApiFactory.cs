@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 
 using BrickShare.Auth;
 using BrickShare.Customers.Api.Infrastructure.Persistence;
+using BrickShare.Customers.Domain;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Hosting;
@@ -10,6 +11,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Time.Testing;
 
@@ -24,6 +26,8 @@ public sealed class CustomerApiFactory : WebApplicationFactory<CustomersApi>, IA
     private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:18").Build();
 
     public FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 11, 27, 9, 0, 0, TimeSpan.Zero));
+
+    public FakeStaffDirectory Staff { get; } = new();
 
     public async ValueTask InitializeAsync()
     {
@@ -51,6 +55,8 @@ public sealed class CustomerApiFactory : WebApplicationFactory<CustomersApi>, IA
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<TimeProvider>(Time);
+            services.RemoveAll<IStaffDirectory>();
+            services.AddSingleton<IStaffDirectory>(Staff);
 
             services.PostConfigure<JwtBearerOptions>(Schemes.Staff, options =>
                 UseTestKey(options, CustomerTestTokens.StaffIssuer));
