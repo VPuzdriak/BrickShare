@@ -75,7 +75,7 @@ Last updated: 2026-11-26
 - [x] 5.3 Bans in the `Customer` aggregate: ban, lift, automatic ban, test-first (F05)
 - [x] 5.4 Ban endpoints (F05)
 - [x] 5.5 Staff management: `IStaffDirectory` port, Microsoft Graph adapter, app role assignment (F04)
-- [ ] 5.6 Staff endpoints (F04)
+- [x] 5.6 Staff endpoints (F04)
 
 ## 6. Reservation Service
 
