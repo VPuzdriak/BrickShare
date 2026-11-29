@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using BrickShare.Auth;
 using BrickShare.Customers.Api.Features.Customers;
 using BrickShare.Customers.Api.Infrastructure.Persistence;
+using BrickShare.Customers.Api.Infrastructure.Staff;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -24,6 +25,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddHealthChecks();
 builder.Services.AddDbContext<CustomerDbContext>(options => options.UseNpgsql(customersConnection));
+builder.Services.AddGraphStaffDirectory(builder.Configuration);
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddBrickShareAuthentication(builder.Configuration);
 builder.Services.AddBrickShareAuthorization();
